@@ -1,0 +1,22 @@
+[gd_scene load_steps=5 format=3 uid="uid://c1yoarkfekeq3"]
+
+[ext_resource type="Script" uid="uid://22oplb18oi40" path="res://Scripts/enemies/enemy_color.gd" id="1_wbq3y"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_h7emk"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wbq3y"]
+albedo_color = Color(0.7254902, 0, 0.19607843, 1)
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_e56hi"]
+
+[node name="Enemy" type="Area3D"]
+script = ExtResource("1_wbq3y")
+
+[node name="Mesh" type="MeshInstance3D" parent="."]
+mesh = SubResource("SphereMesh_h7emk")
+surface_material_override/0 = SubResource("StandardMaterial3D_wbq3y")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("SphereShape3D_e56hi")
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

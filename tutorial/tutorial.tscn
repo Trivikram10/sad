@@ -1,0 +1,156 @@
+[gd_scene load_steps=21 format=3 uid="uid://4ykatngkxubq"]
+
+[ext_resource type="PackedScene" uid="uid://bxl411ny78lvq" path="res://Scenes/tutorial/player.tscn" id="1_ko4ew"]
+[ext_resource type="Script" uid="uid://cctwd23mvx7c2" path="res://Scripts/color_system/color_object.gd" id="2_isjq0"]
+[ext_resource type="Script" uid="uid://carqmdgf7dvsj" path="res://Scripts/color_system/shard.gd" id="3_sdx2n"]
+[ext_resource type="PackedScene" uid="uid://c1yoarkfekeq3" path="res://Scenes/enemies/enemy.tscn" id="4_ijoxh"]
+[ext_resource type="PackedScene" uid="uid://rkskdfh0mdmj" path="res://Scenes/enemies/enemyBlue.tscn" id="5_2lrql"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_2lrql"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_ko4ew"]
+size = Vector3(16, 1, 21)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ijoxh"]
+albedo_color = Color(0.9214062, 0.9041297, 0.9864611, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_sdx2n"]
+size = Vector3(16, 1, 21)
+
+[sub_resource type="BoxMesh" id="BoxMesh_sdx2n"]
+size = Vector3(1, 5, 0.25)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2lrql"]
+albedo_color = Color(0.99999994, 0.14662, 0.14670795, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ijoxh"]
+size = Vector3(1, 5, 0.25)
+
+[sub_resource type="PrismMesh" id="PrismMesh_ijoxh"]
+size = Vector3(0.2, 0.25, 0.25)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_v4fra"]
+albedo_color = Color(0.72463936, 0, 0.19636524, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_2lrql"]
+size = Vector3(0.2, 0.25, 0.25)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ijoxh"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_v4fra"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0wrku"]
+albedo_color = Color(0.16078432, 1, 1, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_12xig"]
+albedo_color = Color(0.6706898, 0.6706893, 0.67068964, 1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_24g5m"]
+albedo_color = Color(4.042983e-06, 0.7503991, 0.93145674, 1)
+
+[node name="Tutorial" type="Node3D"]
+
+[node name="Player" parent="." instance=ExtResource("1_ko4ew")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.0410733, 1.1246016, 0)
+
+[node name="StaticBody3D" type="StaticBody3D" parent="."]
+physics_material_override = SubResource("PhysicsMaterial_2lrql")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.010416746, 0, 0.0027137995)
+mesh = SubResource("BoxMesh_ko4ew")
+skeleton = NodePath("../..")
+surface_material_override/0 = SubResource("StandardMaterial3D_ijoxh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.020416746, 0, 0.0057137995)
+shape = SubResource("BoxShape3D_sdx2n")
+
+[node name="RedWall" type="Area3D" parent="."]
+script = ExtResource("2_isjq0")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="RedWall"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6227942, -0.24095964, 5.859068)
+mesh = SubResource("BoxMesh_sdx2n")
+skeleton = NodePath("../..")
+surface_material_override/0 = SubResource("StandardMaterial3D_2lrql")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RedWall"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6227942, -0.24095964, 5.859068)
+shape = SubResource("BoxShape3D_ijoxh")
+
+[node name="RedShard" type="Area3D" parent="."]
+script = ExtResource("3_sdx2n")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="RedShard"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.1115236, 0.59667194, 0)
+mesh = SubResource("PrismMesh_ijoxh")
+surface_material_override/0 = SubResource("StandardMaterial3D_v4fra")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RedShard"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.109583, 0.59667194, 0)
+shape = SubResource("BoxShape3D_2lrql")
+
+[node name="TutorialExit" type="Area3D" parent="."]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="TutorialExit"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.0464115, 0.5365453, -7.040142)
+mesh = SubResource("BoxMesh_ijoxh")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="TutorialExit"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.045948, 0.537, -7.0405655)
+shape = SubResource("BoxShape3D_v4fra")
+
+[node name="Label3D" type="Label3D" parent="TutorialExit"]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -5.0879602, 1.1722404, -7.034644)
+modulate = Color(0, 0, 0, 1)
+text = "EXIT TUTORIAL"
+
+[node name="BlueWall" type="Area3D" parent="."]
+script = ExtResource("2_isjq0")
+object_color = 2
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="BlueWall"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6227942, -0.24095964, 8.720168)
+mesh = SubResource("BoxMesh_sdx2n")
+surface_material_override/0 = SubResource("StandardMaterial3D_0wrku")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="BlueWall"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6227942, -0.24095964, 8.720168)
+shape = SubResource("BoxShape3D_ijoxh")
+
+[node name="GreyWall" type="Area3D" parent="."]
+script = ExtResource("2_isjq0")
+object_color = 0
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="GreyWall"]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.58995104, -0.24095964, 2.531446)
+mesh = SubResource("BoxMesh_sdx2n")
+surface_material_override/0 = SubResource("StandardMaterial3D_12xig")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="GreyWall"]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.58995104, -0.24095964, 2.531446)
+shape = SubResource("BoxShape3D_ijoxh")
+
+[node name="Enemy" parent="." instance=ExtResource("4_ijoxh")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.7455063, 0.9100454, 0)
+
+[node name="enemyBlue" parent="." instance=ExtResource("5_2lrql")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.649, 0.965, -6.095)
+
+[node name="BlueShard" type="Area3D" parent="."]
+script = ExtResource("3_sdx2n")
+shard_color = 2
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="BlueShard"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.1115236, 0.59667194, -6.114425)
+mesh = SubResource("PrismMesh_ijoxh")
+surface_material_override/0 = SubResource("StandardMaterial3D_24g5m")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="BlueShard"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.109583, 0.59667194, -6.114425)
+shape = SubResource("BoxShape3D_2lrql")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.030932188, 17.48346, 0)
+light_energy = 2.32

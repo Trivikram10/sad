@@ -1,0 +1,33 @@
+[gd_scene load_steps=6 format=3 uid="uid://bxl411ny78lvq"]
+
+[ext_resource type="Script" uid="uid://c780yi0waw0t6" path="res://Scripts/player/player_movement.gd" id="1_11mq6"]
+[ext_resource type="Script" uid="uid://db3k72g7dstk4" path="res://Scripts/player/player_color.gd" id="2_q4xjj"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_mg34g"]
+radius = 0.3
+height = 1.4
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_q4xjj"]
+albedo_color = Color(0.67058825, 0.67058825, 0.67058825, 1)
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_mg34g"]
+radius = 0.3
+height = 1.4
+
+[node name="Player" type="CharacterBody3D" groups=["player"]]
+script = ExtResource("1_11mq6")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource("CapsuleMesh_mg34g")
+surface_material_override/0 = SubResource("StandardMaterial3D_q4xjj")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("CapsuleShape3D_mg34g")
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.99254614, 0.12186935, 0, -0.12186935, 0.99254614, 0, 0.74655545, 1.5796225)
+current = true
+fov = 90.77323
+
+[node name="PlayerColor" type="Node3D" parent="."]
+script = ExtResource("2_q4xjj")
